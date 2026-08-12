@@ -1,0 +1,11 @@
+﻿1. No Coolify, crie uma aplicacao usando esta pasta/repositÃ³rio.
+2. Build Pack: Dockerfile.
+3. Porta exposta: 8787.
+4. DomÃ­nio temporÃ¡rio para teste: https://nexsilescrm.sbs
+5. Depois de configurar DNS, use HTTPS no domÃ­nio.
+6. Configure as variÃ¡veis do arquivo coolify.env.example.
+7. Monte um volume persistente em /app para preservar licenses.json.
+8. O painel fica em https://nexsilescrm.sbs/admin.
+
+O arquivo server.js jÃ¡ escuta em 0.0.0.0 para aceitar conexÃµes externas.
+

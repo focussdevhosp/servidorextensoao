@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profit — Painel de licenças</title>
+  <style>
+    :root{--bg:#080a12;--panel:#111522;--panel2:#171c2b;--line:#2a3145;--text:#f6f7fb;--muted:#9ea7bb;--orange:#ff7b1a;--orange2:#ffb347;--green:#35d092;--red:#ff6277;--shadow:0 24px 70px rgba(0,0,0,.32)}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0%,#31151b 0,#080a12 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input{font:inherit} button{cursor:pointer} .shell{width:min(1180px,calc(100% - 36px));margin:0 auto;padding:36px 0 64px}
+    .top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:34px}.eyebrow{color:var(--orange2);letter-spacing:.18em;text-transform:uppercase;font-size:11px;font-weight:800}.brand{display:flex;align-items:center;gap:14px}.mark{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#ffb347,#e94722);box-shadow:0 10px 35px rgba(255,103,29,.32);font-weight:900;font-size:22px}.brand h1{font-size:32px;line-height:1;margin:0;letter-spacing:-.05em}.brand p{color:var(--muted);margin:7px 0 0}.token{min-width:320px}.token label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.token-row{display:flex;gap:8px}.token input{width:100%;padding:12px 14px;border:1px solid var(--line);background:#0e1220;color:var(--text);border-radius:12px;outline:0}.token input:focus{border-color:var(--orange)}
+    .btn{border:0;border-radius:12px;padding:12px 16px;color:#fff;background:linear-gradient(135deg,var(--orange),#ed481f);font-weight:800;box-shadow:0 9px 24px rgba(255,95,23,.22);transition:.2s transform,.2s filter}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.btn.secondary{background:#20283b;box-shadow:none;color:var(--text)}.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--muted);padding:8px 11px}.btn.danger{background:rgba(255,98,119,.12);border:1px solid rgba(255,98,119,.3);color:#ff9dad;box-shadow:none;padding:8px 11px}.btn.small{padding:8px 11px;font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}.card{background:linear-gradient(150deg,rgba(23,28,43,.95),rgba(13,16,27,.95));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.card h2{font-size:18px;margin:0 0 7px}.card p{margin:0;color:var(--muted)}.plan{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.plan-icon{font-size:28px}.plan .btn{margin-top:23px;width:100%}.plan-copy{flex:1}.plan-tag{display:inline-flex;margin-top:15px;padding:4px 9px;border-radius:100px;background:rgba(255,123,26,.12);color:var(--orange2);font-size:11px;font-weight:800}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:32px 0 12px}.toolbar h2{margin:0;font-size:22px}.toolbar-actions{display:flex;gap:8px}.status{min-height:22px;color:var(--muted);font-size:13px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:rgba(10,13,22,.72)}table{border-collapse:collapse;width:100%;min-width:860px}th,td{text-align:left;padding:15px 16px;border-bottom:1px solid rgba(42,49,69,.7);white-space:nowrap}th{color:#aab3c8;text-transform:uppercase;font-size:10px;letter-spacing:.12em}td{font-size:13px}tr:last-child td{border-bottom:0}.key{color:var(--orange2);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.badge{display:inline-flex;padding:4px 8px;border-radius:100px;font-size:11px;font-weight:800}.badge.active{background:rgba(53,208,146,.12);color:var(--green)}.badge.expired,.badge.revoked{background:rgba(255,98,119,.12);color:#ff9dad}.badge.device_conflict{background:rgba(255,179,71,.12);color:var(--orange2)}.actions{display:flex;gap:6px}.empty{padding:38px;text-align:center;color:var(--muted)}.notice{margin-top:22px;display:flex;justify-content:space-between;gap:18px;align-items:center;border:1px solid rgba(255,123,26,.25);background:linear-gradient(100deg,rgba(255,123,26,.1),rgba(255,123,26,.02));border-radius:16px;padding:16px 18px;color:#d9deea}.notice strong{color:#fff}.footer{display:flex;justify-content:space-between;gap:16px;color:#778197;font-size:12px;margin-top:35px;padding-top:20px;border-top:1px solid rgba(42,49,69,.65)}.footer b{color:#c5ccda}
+    .modal{position:fixed;inset:0;background:rgba(2,3,8,.72);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px}.modal.open{display:grid}.modal-card{width:min(560px,100%);background:#131827;border:1px solid #384158;border-radius:22px;padding:26px;box-shadow:var(--shadow)}.modal-card h2{margin:0 0 8px}.modal-card p{color:var(--muted)}.generated{display:flex;gap:8px;margin:18px 0}.generated code{flex:1;padding:14px;border-radius:12px;background:#090c15;border:1px solid var(--line);color:var(--orange2);font-size:16px;word-break:break-all}.modal-actions{display:flex;justify-content:flex-end;gap:8px}
+    @media(max-width:760px){.top{flex-direction:column}.token{width:100%;min-width:0}.grid{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-direction:column}.footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <div class="brand"><div class="mark">P</div><div><h1>Profit</h1><p>Painel de licenças</p></div></div>
+        <div class="eyebrow" style="margin-top:22px">Controle seguro de acesso</div>
+      </div>
+      <div class="token"><label for="admin-token">Token administrativo</label><div class="token-row"><input id="admin-token" type="password" autocomplete="off" placeholder="profit-local-admin"><button class="btn secondary" id="save-token">Entrar</button></div></div>
+    </header>
+
+    <section class="grid" aria-label="Gerar licença">
+      <article class="card plan"><div class="plan-copy"><div class="plan-icon">◷</div><h2>Licença diária</h2><p>Acesso por 24 horas a partir da primeira ativação.</p><span class="plan-tag">24 HORAS</span><button class="btn" data-type="daily">Gerar chave</button></div></article>
+      <article class="card plan"><div class="plan-copy"><div class="plan-icon">◫</div><h2>Licença semanal</h2><p>Acesso por 7 dias, vinculado ao primeiro dispositivo.</p><span class="plan-tag">7 DIAS</span><button class="btn" data-type="weekly">Gerar chave</button></div></article>
+      <article class="card plan"><div class="plan-copy"><div class="plan-icon">✦</div><h2>Licença vitalícia</h2><p>Sem data de expiração, com possibilidade de revogação.</p><span class="plan-tag">SEM EXPIRAÇÃO</span><button class="btn" data-type="lifetime">Gerar chave</button></div></article>
+    </section>
+
+    <div class="toolbar"><h2>Licenças emitidas</h2><div class="toolbar-actions"><button class="btn ghost" id="refresh">Atualizar</button></div></div>
+    <div class="status" id="status" role="status"></div>
+    <section class="table-wrap"><table><thead><tr><th>Chave</th><th>Plano</th><th>Usuário</th><th>Status</th><th>Criada em</th><th>Expira em</th><th>Ações</th></tr></thead><tbody id="licenses"><tr><td colspan="7" class="empty">Carregando licenças…</td></tr></tbody></table></section>
+    <div class="notice"><div><strong>Suporte para renovação</strong><br>Quando a licença expirar, o usuário deve falar com <strong>(33) 98412-3591</strong>.</div><span>Profit • FocussDev</span></div>
+    <footer class="footer"><span>Gerencie apenas licenças autorizadas para seu produto.</span><span>Desenvolvido por <b>FocussDev</b></span></footer>
+  </main>
+
+  <div class="modal" id="modal"><div class="modal-card"><div class="eyebrow">Chave gerada</div><h2 id="modal-title">Licença Profit</h2><p>Copie esta chave agora. Por segurança, o servidor não mostra a chave completa novamente.</p><div class="generated"><code id="generated-key"></code><button class="btn secondary" id="copy">Copiar</button></div><div class="modal-actions"><button class="btn ghost" id="close">Fechar</button></div></div></div>
+  <script>
+    const tokenInput = document.getElementById('admin-token');
+    const statusEl = document.getElementById('status');
+    const tbody = document.getElementById('licenses');
+    const modal = document.getElementById('modal');
+    const keyEl = document.getElementById('generated-key');
+    const saved = localStorage.getItem('profit_admin_token') || 'profit-local-admin';
+    tokenInput.value = saved;
+    const token = () => tokenInput.value.trim();
+    const api = async (path, options = {}) => {
+      const res = await fetch(path, { ...options, headers: { 'Content-Type':'application/json', 'X-Admin-Token': token(), ...(options.headers || {}) } });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.message || data.error || 'Não foi possível concluir a operação.');
+      return data;
+    };
+    const fmt = (value) => value ? new Date(value).toLocaleString('pt-BR') : '—';
+    const setStatus = (msg, error = false) => { statusEl.textContent = msg; statusEl.style.color = error ? 'var(--red)' : 'var(--muted)'; };
+    async function load() {
+      try {
+        const data = await api('/api/admin/licenses');
+        tbody.innerHTML = data.licenses.length ? data.licenses.map(item => `<tr><td class="key">${item.key}</td><td>${item.typeLabel}</td><td>${escapeHtml(item.userName || '—')}</td><td><span class="badge ${item.status}">${item.status}</span></td><td>${fmt(item.createdAt)}</td><td>${fmt(item.expiresAt)}</td><td><div class="actions"><button class="btn small ghost" data-reset="${item.id}">Liberar dispositivo</button><button class="btn small danger" data-revoke="${item.id}">Revogar</button></div></td></tr>`).join('') : '<tr><td colspan="7" class="empty">Nenhuma licença gerada ainda.</td></tr>';
+        setStatus(`${data.licenses.length} licença(s) no banco local.`);
+      } catch (err) { tbody.innerHTML = '<tr><td colspan="7" class="empty">Não foi possível carregar. Confira o token administrativo.</td></tr>'; setStatus(err.message, true); }
+    }
+    function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
+    async function create(type) {
+      const userName = prompt('Nome do usuário (opcional):', '') || '';
+      try { const data = await api('/api/admin/licenses', { method:'POST', body: JSON.stringify({ type, userName }) }); keyEl.textContent = data.key; document.getElementById('modal-title').textContent = `Licença ${data.license.typeLabel}`; modal.classList.add('open'); setStatus('Licença criada com sucesso.'); await load(); }
+      catch (err) { setStatus(err.message, true); }
+    }
+    document.querySelectorAll('[data-type]').forEach(btn => btn.addEventListener('click', () => create(btn.dataset.type)));
+    document.getElementById('save-token').addEventListener('click', () => { localStorage.setItem('profit_admin_token', token()); load(); });
+    document.getElementById('refresh').addEventListener('click', load);
+    document.getElementById('close').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('copy').addEventListener('click', async () => { await navigator.clipboard.writeText(keyEl.textContent); document.getElementById('copy').textContent = 'Copiado'; setTimeout(() => document.getElementById('copy').textContent = 'Copiar', 1200); });
+    tbody.addEventListener('click', async (event) => { const btn = event.target.closest('button'); if (!btn) return; const key = btn.dataset.reset || btn.dataset.revoke; const action = btn.dataset.reset ? 'reset-device' : 'revoke'; if (!confirm(action === 'revoke' ? 'Revogar esta licença?' : 'Liberar a licença para outro dispositivo?')) return; try { await api('/api/admin/licenses/' + encodeURIComponent(key) + '/' + action, { method:'POST' }); setStatus('Operação concluída.'); load(); } catch(err) { setStatus(err.message, true); } });
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+    load();
+  </script>
+</body>
+</html>
